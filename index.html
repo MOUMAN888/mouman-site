@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>某嫚 | 前端工程师 (2026届)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* 顶部滚动进度条 */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: #3b82f6;
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* 基础进入动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bento Card 增强交互 */
+        .bento-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.08);
+        }
+
+        /* 项目区卡片 hover 上移时显示在标题上方，避免被遮挡 */
+        #projects .projects-scroll-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        #projects > div:first-child {
+            position: relative;
+            z-index: 0;
+        }
+
+        /* 标签 Hover */
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #999;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: #f0f0f0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1s ease 0.3s;
+        }
+
+        .reveal.active .section-title::after {
+            transform: scaleX(1);
+        }
+
+        .highlight {
+            color: #2563eb;
+            font-weight: 600;
+            position: relative;
+        }
+
+        /* 横向滚动条美化 */
+        .scroll-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+
+        /* 打字机光标模拟 */
+        .typewriter::after {
+            content: "|";
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-blue-100">
+    <div id="progress-bar"></div>
+
+    <!-- 导航 -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="mono font-bold tracking-tighter text-sm">某嫚 <span class="text-blue-600">· LATEST_BUILD</span>
+            </div>
+            <div class="flex space-x-6 text-[11px] font-bold mono">
+                <a href="#exp" class="hover:text-blue-600 transition-all tracking-tight">/经历</a>
+                <a href="#projects" class="hover:text-blue-600 transition-all tracking-tight">/项目</a>
+                <a href="#stack" class="hover:text-blue-600 transition-all tracking-tight">/技术栈</a>
+                <a href="#timeline" class="hover:text-blue-600 transition-all tracking-tight">/轨迹</a>
+                <a href="#learning" class="hover:text-blue-600 transition-all tracking-tight">/学习</a>
+                <a href="#about" class="hover:text-blue-600 transition-all tracking-tight">/关于</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 pt-32 pb-20">
+
+        <!-- Hero -->
+        <section class="mb-28 reveal">
+            <div class="mono text-blue-600 text-sm mb-4 font-bold tracking-widest uppercase">
+                >>> <span class="typewriter" id="typed-text">Searching for 2026 Frontend Roles</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[0.95]">
+                Aspiring <br><span class="text-blue-600 italic">Frontend</span> Engineer.
+            </h1>
+            <p class="text-gray-500 text-lg max-w-2xl mb-10 leading-relaxed font-medium">
+                我是 <span class="text-black">刘思嫚</span>。目前在佛山大学攻读智能科学与技术学位。<br>
+                <span class="highlight">热爱将设计灵感转化为流畅的Web体验，</span>
+                期待在2026年的前端岗位上创造更多可能。
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="https://github.com/MOUMAN888" target="_blank"
+                    class="border border-gray-200 px-8 py-3 rounded-lg text-sm font-bold hover:bg-gray-50 hover:scale-105 transition-all mono">GitHub</a>
+                    <a href="https://blog.csdn.net/m0_74472154?spm=1000.2115.3001.5343" target="_blank"
+                    class="border border-gray-200 px-8 py-3 rounded-lg text-sm font-bold hover:bg-gray-50 hover:scale-105 transition-all mono">技术博客</a>
+                    <a href="assets/resume.pdf" download="前端——刘思嫚.pdf"
+                    class="border border-gray-200 px-8 py-3 rounded-lg text-sm font-bold hover:bg-gray-50 hover:scale-105 transition-all mono text-blue-600 underline">下载简历.PDF</a>
+            </div>
+        </section>
+
+        <!-- 01 Experience -->
+        <section id="exp" class="mb-32 reveal">
+            <div class="section-title">01 / 工作经历</div>
+            <div class="bento-card p-8 border-l-blue-600 group">
+                <div class="flex flex-col md:flex-row justify-between items-start mb-6">
+                    <div>
+                        <h4 class="text-2xl font-black mb-1 group-hover:text-blue-600 transition-colors">前端开发工程师</h4>
+                        <p class="mono text-sm text-gray-500">广东启功实业集团有限公司 · 内部系统开发组</p>
+                    </div>
+                    <span
+                        class="mono text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full mt-2 md:mt-0">2025.07
+                        - 2025.11</span>
+                </div>
+                <ul class="space-y-4 text-sm text-gray-600 leading-relaxed">
+                    <li class="flex items-start gap-3">
+                        <span class="mono text-blue-600 font-bold mt-1">#</span>
+                        <p>参与 <span class="font-semibold text-black italic">财务管理、OA人事及ERP移动端</span> 等企业级系统前端开发，负责 <span class="font-semibold text-black italic">核算报表、审批流程与复杂业务表单</span> 模块建设。</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mono text-blue-600 font-bold mt-1">#</span>
+                        <p>具备 <span class="font-semibold text-black italic">复杂数据表格与大数据量</span> 处理经验，通过组件优化与数据结构重构将核心页面渲染性能提升约 70%。</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mono text-blue-600 font-bold mt-1">#</span>
+                        <p>基于 <span class="font-semibold text-black italic">组件化与配置化</span> 设计思想封装通用表格与表单方案，提升系统复用性、开发效率与整体用户体验。</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 02 Projects: 优雅的横向滑屏展示 -->
+        <section id="projects" class="mb-32 reveal">
+            <!-- 头部：标题 + 极简控制器 -->
+            <div class="flex justify-between items-end mb-10">
+                <div class="section-title mb-0 flex-grow after:mr-8">02 / 开源与项目</div>
+                <div class="hidden md:flex gap-3 mono text-[10px] font-bold">
+                    <button id="scroll-prev"
+                        class="p-2 border border-gray-200 rounded hover:bg-gray-50 transition-all opacity-50 hover:opacity-100">&lt;
+                        PREV</button>
+                    <button id="scroll-next"
+                        class="p-2 border border-gray-200 rounded hover:bg-gray-50 transition-all opacity-50 hover:opacity-100">NEXT
+                        &gt;</button>
+                </div>
+            </div>
+
+            <!-- 滑动容器外层：处理溢出和渐变 -->
+            <div class="relative group overflow-visible projects-scroll-wrapper">
+                <!-- 容器主体：pt-6 预留上移空间，避免 hover 时被标题遮挡 -->
+                <div id="project-container"
+                    class="flex gap-6 overflow-x-auto overflow-y-visible pb-8 pt-6 scroll-container snap-x snap-mandatory px-1 transition-all">
+
+                    <!-- 项目 1 -->
+                    <div
+                        class="bento-card p-5 w-[360px] snap-start flex flex-col justify-between shrink-0 min-h-[200px]">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold">Manji Note</h4>
+                                <div class="flex gap-2"><span class="tag">React</span><span class="tag">TS</span></div>
+                            </div>
+                            <p class="text-[13px] text-gray-500 leading-relaxed">
+                                基于 <span class="highlight">React + TypeScript</span> 的在线笔记与分类管理，支持 <span class="highlight">用户注册登录</span>，提供笔记 <span class="highlight">增删改查</span>、字数与数量统计、<span class="highlight">活跃天数分析</span> 等接口，帮助高效记录与管理日常内容。
+                            </p>
+                        </div>
+                        <div class="flex gap-4 text-[10px] font-bold mono uppercase border-t border-gray-100 pt-2 mt-2">
+                            <a href="https://github.com/MOUMAN888/manji" class="text-blue-600 hover:tracking-widest transition-all">VIEW_CODE -></a>
+                        </div>
+                    </div>
+
+                    <!-- 项目 2 -->
+                    <div
+                        class="bento-card p-5 w-[360px] snap-start flex flex-col justify-between shrink-0 min-h-[200px]">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold">Ordering System</h4>
+                                <div class="flex gap-2"><span class="tag">Vue</span><span class="tag">uni-app</span></div>
+                            </div>
+                            <p class="text-[13px] text-gray-500 leading-relaxed">
+                                基于 <span class="highlight">uni-app + uView</span> 的点餐系统，支持 <span class="highlight">堂食与外卖</span>、<span class="highlight">购物车结算</span>、优惠券与积分、订单状态管理、地址与配送时间选择，并提供 <span class="highlight">后台菜品与分类管理</span>，覆盖完整业务流程。
+                            </p>
+                        </div>
+                        <div class="flex gap-4 text-[10px] font-bold mono uppercase border-t border-gray-100 pt-2 mt-2">
+                            <a href="https://github.com/MOUMAN888/uni-app-mini-program-order-system" class="text-blue-600 hover:tracking-widest transition-all">VIEW_CODE -></a>
+                        </div>
+                    </div>
+
+                    <!-- 项目 3 -->
+                    <div
+                        class="bento-card p-5 w-[360px] snap-start flex flex-col justify-between shrink-0 min-h-[200px]">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold">Manji App</h4>
+                                <div class="flex gap-2"><span class="tag">React Native</span></div>
+                            </div>
+                            <p class="text-[13px] text-gray-500 leading-relaxed">
+                                基于 <span class="highlight">React Native</span> 的移动端应用，支持用户注册登录与在线笔记、分类管理。提供笔记增删改查、<span class="highlight">字数与数量统计</span>、<span class="highlight">活跃天数分析</span> 等能力，帮助用户高效记录与管理日常内容。
+                            </p>
+                        </div>
+                        <div class="flex gap-4 text-[10px] font-bold mono uppercase border-t border-gray-100 pt-2 mt-2">
+                            <a href="https://github.com/MOUMAN888/manji_app" class="text-blue-600 hover:tracking-widest transition-all">VIEW_CODE -></a>
+                        </div>
+                    </div>
+
+                    <!-- 项目 4 -->
+                    <!-- <div
+                        class="bento-card p-5 w-[360px] snap-start flex flex-col justify-between shrink-0 min-h-[200px]">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-bold">Algorithm Visualizer</h4>
+                                <div class="flex gap-2"><span class="tag">Canvas</span><span class="tag">JS</span></div>
+                            </div>
+                            <p class="text-[13px] text-gray-500 leading-relaxed">
+                                使用原生 <span class="highlight">JavaScript</span> 与 <span class="highlight">Canvas</span> 实现的排序算法可视化，支持 <span class="highlight">冒泡、快排、归并</span> 等常见算法，通过动画直观理解 <span class="highlight">时间复杂度</span> 与执行过程。
+                            </p>
+                        </div>
+                        <div class="flex gap-4 text-[10px] font-bold mono uppercase border-t border-gray-100 pt-2 mt-2">
+                            <a href="#" class="text-blue-600 hover:tracking-widest transition-all">VIEW_CODE -></a>
+                        </div>
+                    </div> -->
+
+                    <!-- 占位符 -->
+                    <div class="min-w-[20px] shrink-0"></div>
+                </div>
+
+                <!-- 渐变遮罩：增加边缘过渡感 -->
+                <div
+                    class="pointer-events-none absolute top-0 right-0 h-full w-20 bg-gradient-to-l from-white to-transparent opacity-100 group-hover:opacity-0 transition-opacity">
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 Tech Stack -->
+        <section id="stack" class="mb-32 reveal">
+            <div class="section-title">03 / 技术栈</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bento-card p-6 hover:bg-blue-50/30">
+                    <h6 class="mono text-[10px] font-bold text-gray-400 mb-4 tracking-widest">核心技术底座</h6>
+                    <ul class="space-y-2 text-sm font-medium text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>HTML5 / CSS3
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>JavaScript (ES6+)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>TypeScript
+                        </li>
+                    </ul>
+                </div>
+                <div class="bento-card p-6 hover:bg-blue-50/30">
+                    <h6 class="mono text-[10px] font-bold text-gray-400 mb-4 tracking-widest">核心框架与库</h6>
+                    <ul class="space-y-2 text-sm font-medium text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>Vue 2 / Vue 3
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>uni-app
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>Element UI / Ant Design
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>React / React Native
+                        </li>
+                    </ul>
+                </div>
+                <div class="bento-card p-6 hover:bg-blue-50/30">
+                    <h6 class="mono text-[10px] font-bold text-gray-400 mb-4 tracking-widest">工程化与协作</h6>
+                    <ul class="space-y-2 text-sm font-medium text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>Vite
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>Webpack
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1 h-1 bg-blue-500"></div>Git
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 Timeline -->
+        <section id="timeline" class="mb-32 reveal">
+            <div class="section-title">04 / 成长轨迹</div>
+            
+            <div class="space-y-8 relative">
+                <!-- 贯穿线 (装饰性) -->
+                <div class="absolute left-[11px] top-2 bottom-2 w-[1px] bg-gray-100 -z-10"></div>
+
+                <!-- 节点 1：基础奠基 -->
+                <div class="flex gap-6 group">
+                    <div class="mt-2 w-6 h-6 rounded-full border-4 border-white bg-blue-600 shadow-sm ring-1 ring-gray-100 flex-shrink-0 z-10 transition-transform group-hover:scale-125"></div>
+                    <div class="bento-card p-6 flex-grow">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-3">
+                            <h4 class="text-lg font-bold">启程 · 佛山大学</h4>
+                            <span class="mono text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">2022.09 - 2024.06</span>
+                        </div>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            2022 年进入大学，主修 <span class="text-black font-semibold italic">智能科学与技术</span>。
+                            大一期间进入凌达工作室系统接触 <span class="highlight">HTML5 / CSS3 / JavaScript</span>，
+                            初步建立 Web 开发认知，从页面结构到交互逻辑完成前端技术入门，
+                            为后续技术成长奠定核心基础。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 节点 2：实验室深耕 -->
+                <div class="flex gap-6 group">
+                    <div class="mt-2 w-6 h-6 rounded-full border-4 border-white bg-gray-200 shadow-sm ring-1 ring-gray-100 flex-shrink-0 z-10 transition-transform group-hover:bg-blue-600 group-hover:scale-125 transition-colors"></div>
+                    <div class="bento-card p-6 flex-grow">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-3">
+                            <h4 class="text-lg font-bold">技术深耕 · 实验室与前端项目</h4>
+                            <span class="mono text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded">2024.07 - 2025.06</span>
+                        </div>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            2024 年加入学院人工智能实验室，系统学习 <span class="highlight">Vue</span> 技术体系，
+                            参与多个Web项目开发实践。
+                            深入理解前端工程化体系（<span class="highlight">Vite / Webpack</span>），
+                            建立组件化开发思维与模块化项目架构能力。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 节点 3：企业实习 -->
+                <div class="flex gap-6 group">
+                    <div class="mt-2 w-6 h-6 rounded-full border-4 border-white bg-gray-200 shadow-sm ring-1 ring-gray-100 flex-shrink-0 z-10 transition-transform group-hover:bg-blue-600 group-hover:scale-125 transition-colors"></div>
+                    <div class="bento-card p-6 flex-grow">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-3">
+                            <h4 class="text-lg font-bold">职场实战 · 启功集团实习</h4>
+                            <span class="mono text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded">2025.07 - 2025.12</span>
+                        </div>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            大四上学期进入企业进行前端实习，参与实际业务项目开发，
+                            使用 <span class="highlight">uni-app</span> 进行跨端应用构建，
+                            深入实践 <span class="highlight">Vue2 / Vue3</span> 项目开发流程，
+                            熟悉团队协作模式与规范化 <span class="highlight">Git</span> 工作流。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 节点 4：技术拓展与求职 -->
+                <div class="flex gap-6 group">
+                    <div class="mt-2 w-6 h-6 rounded-full border-4 border-white bg-gray-900 shadow-sm ring-1 ring-gray-100 flex-shrink-0 z-10 transition-transform group-hover:scale-125"></div>
+                    <div class="bento-card p-6 flex-grow border-dashed">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-3">
+                            <h4 class="text-lg font-bold">技术拓展 · 全栈探索</h4>
+                            <span class="mono text-[10px] font-bold text-white bg-black px-2 py-1 rounded">2026.01 - 至今</span>
+                        </div>
+                        <p class="text-sm text-gray-500 leading-relaxed italic">
+                            实习结束后持续拓展技术边界，深入学习
+                            <span class="highlight">React</span>、
+                            <span class="highlight">React Native</span> 与
+                            <span class="highlight">TypeScript</span>，
+                            探索跨平台应用与类型安全开发模式，
+                            持续构建更完整的现代前端技术体系。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 05 Learning / WIP -->
+        <section id="learning" class="mb-32 reveal">
+            <div class="section-title">05 / 进阶中 · IN_PROGRESS</div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-gray-100 border border-gray-100 rounded-xl overflow-hidden">
+                
+                <!-- 学习项目 1 -->
+                <div class="bg-white p-6 hover:bg-gray-50 transition-colors group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <!-- 呼吸灯动画 -->
+                            <div class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                            </div>
+                            <h5 class="mono text-sm font-bold tracking-tight">Next.js / SSR 架构</h5>
+                        </div>
+                        <span class="mono text-[10px] text-gray-400 font-bold italic">15%</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                        深入研究 <span class="text-black">App Router</span>、服务端组件（RSC）与 SEO 优化方案，探索全栈开发的最佳实践。
+                    </p>
+                    <div class="w-full bg-gray-100 h-[2px]">
+                        <div class="bg-blue-600 h-[2px] w-[15%] transition-all duration-1000 group-hover:bg-blue-400"></div>
+                    </div>
+                </div>
+
+                <!-- 学习项目 2 -->
+                <div class="bg-white p-6 hover:bg-gray-50 transition-colors group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                            </div>
+                            <h5 class="mono text-sm font-bold tracking-tight">AI SDK / LLM Integration</h5>
+                        </div>
+                        <span class="mono text-[10px] text-gray-400 font-bold italic">10%</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                        结合专业背景，尝试将 <span class="text-black">OpenAI API / Vercel AI SDK</span> 集成至前端工作流，探索 AI 驱动的交互设计。
+                    </p>
+                    <div class="w-full bg-gray-100 h-[2px]">
+                        <div class="bg-blue-600 h-[2px] w-[10%] transition-all duration-1000 group-hover:bg-blue-400"></div>
+                    </div>
+                </div>
+
+                <!-- 学习项目 3 -->
+                <div class="bg-white p-6 hover:bg-gray-50 transition-colors group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-300 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-gray-400"></span>
+                            </div>
+                            <h5 class="mono text-sm font-bold tracking-tight">WebGL / Three.js</h5>
+                        </div>
+                        <span class="mono text-[10px] text-gray-400 font-bold italic">5%</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                        从 2D 转向 3D，学习着色器（Shaders）与 <span class="text-black">Three.js</span> 场景构建，追求更具冲击力的视觉效果。
+                    </p>
+                    <div class="w-full bg-gray-100 h-[2px]">
+                        <div class="bg-gray-400 h-[2px] w-[5%] transition-all duration-1000 group-hover:bg-blue-400"></div>
+                    </div>
+                </div>
+
+                <!-- 学习项目 4 -->
+                <div class="bg-white p-6 hover:bg-gray-50 transition-colors group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="h-2 w-2 rounded-full bg-gray-200"></div>
+                            <h5 class="mono text-sm font-bold tracking-tight text-gray-400">Node.js / NestJS</h5>
+                        </div>
+                        <span class="mono text-[10px] text-gray-200 font-bold italic">PLANNING</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        计划学习 NestJS 框架，掌握企业级后端架构思想，提升全栈协作能力。
+                    </p>
+                    <div class="w-full bg-gray-50 h-[2px]">
+                        <div class="bg-gray-200 h-[2px] w-[5%] transition-all duration-1000"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- 05 About Me -->
+        <section id="about" class="mb-32 reveal">
+            <div class="section-title">05 / 个人特质</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- 大卡片：个人愿景 -->
+                <div class="bento-card p-8 md:col-span-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="mono text-[10px] text-blue-600 mb-4 font-bold tracking-widest">// DESIGN PHILOSOPHY</div>
+                        <h4 class="text-2xl font-black mb-4 leading-tight">
+                            不仅是<span class="text-blue-600 italic">实现</span>功能，<br>
+                            更是为了创造<span class="underline decoration-blue-200 underline-offset-4">触手可及</span>的交互体验。
+                        </h4>
+                        <p class="text-sm text-gray-500 leading-relaxed max-w-md">
+                            在智能科学与技术的背景下，我习惯于用逻辑拆解复杂问题，但我同样沉迷于 UI 动效中的每一像素偏移。我致力于在 <span class="text-black font-semibold">“工程严谨性”</span> 与 <span class="text-black font-semibold">“用户感性”</span> 之间找到那个黄金分割点。
+                        </p>
+                    </div>
+                    <div class="mt-8 flex gap-3">
+                        <span class="tag">#细节控</span>
+                        <span class="tag">#像素完美主义</span>
+                        <span class="tag">#持续学习者</span>
+                    </div>
+                </div>
+
+                <!-- 小卡片：状态/哲学 -->
+                <div class="bento-card p-8 bg-black text-white group overflow-hidden relative">
+                    <div class="relative z-10">
+                        <div class="mono text-[10px] text-blue-400 mb-6 font-bold tracking-widest">// CODING STACK</div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end border-b border-gray-800 pb-2">
+                                <span class="mono text-[11px] text-gray-400">Focus Mode</span>
+                                <span class="mono text-sm font-bold">Deep Work</span>
+                            </div>
+                            <div class="flex justify-between items-end border-b border-gray-800 pb-2">
+                                <span class="mono text-[11px] text-gray-400">Editor</span>
+                                <span class="mono text-sm font-bold">VS Code </span>
+                            </div>
+                            <div class="flex justify-between items-end border-b border-gray-800 pb-2">
+                                <span class="mono text-[11px] text-gray-400">Learning</span>
+                                <span class="mono text-sm font-bold">Docs / Books</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 背景装饰文字 -->
+                    <div class="absolute -bottom-4 -right-2 text-6xl font-black italic text-gray-900 select-none opacity-50 group-hover:translate-x-2 transition-transform">
+                        BUILD
+                    </div>
+                </div>
+
+                <!-- 底部长卡片：兴趣爱好 -->
+                <div class="bento-card p-6 md:col-span-3 hover:bg-blue-50/20 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center gap-6">
+                        <div class="mono text-[10px] text-gray-400 font-bold tracking-widest shrink-0">// BEYOND CODE</div>
+                        <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-gray-600 italic">
+                            <div class="flex items-center gap-2">
+                                <div class="w-1 h-1 bg-blue-500 rounded-full"></div>
+                                <span>阅读技术与思维类书籍，持续构建长期认知</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1 h-1 bg-blue-500 rounded-full"></div>
+                                <span>关注优秀产品与UI设计，思考体验背后的逻辑</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1 h-1 bg-blue-500 rounded-full"></div>
+                                <span>记录学习过程，沉淀技术理解与实践经验</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-100 flex justify-between items-center reveal">
+        <div class="mono text-[10px] text-gray-400 tracking-tighter">© 2024 某嫚 · BUILT WITH PRECISION</div>
+        <div class="mono text-[10px] font-bold hover:text-blue-600 cursor-pointer transition-colors"
+            onclick="alert('Email copied: your_email@gmail.com')">13750209771@163.COM</div>
+    </footer>
+
+    <script>
+        // 1. 滚动进度条
+        window.onscroll = function () {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // 2. 滚动进入动画
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3. 简单的打字机效果增强
+        const text = "Searching for 2026 Frontend Roles";
+        let i = 0;
+        const typedText = document.getElementById("typed-text");
+        typedText.innerHTML = "";
+        function type() {
+            if (i < text.length) {
+                typedText.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, 100);
+            }
+        }
+        // 延迟执行打字
+        setTimeout(type, 800);
+
+        // 4. 项目横向滚动控制
+        const container = document.getElementById('project-container');
+        const nextBtn = document.getElementById('scroll-next');
+        const prevBtn = document.getElementById('scroll-prev');
+
+        if (container && nextBtn && prevBtn) {
+            nextBtn.addEventListener('click', () => {
+                const cardWidth = container.querySelector('.bento-card').offsetWidth + 24; // 24 is gap
+                container.scrollBy({ left: cardWidth, behavior: 'smooth' });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                const cardWidth = container.querySelector('.bento-card').offsetWidth + 24;
+                container.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+            });
+
+            // 监听滑动隐藏/显示按钮（可选）
+            container.addEventListener('scroll', () => {
+                prevBtn.style.opacity = container.scrollLeft > 10 ? "1" : "0.5";
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                nextBtn.style.opacity = container.scrollLeft >= maxScroll - 10 ? "0.5" : "1";
+            });
+        }
+    </script>
+</body>
+
+</html>
